@@ -1,13 +1,6 @@
-use std::collections::HashMap;
-use std::sync::Arc;
-use tokio::sync::RwLock;
-use uuid::Uuid;
+use sqlx::SqlitePool;
 
-use crate::models::task::Task;
-
-pub type TaskStore = Arc<RwLock<HashMap<Uuid, Task>>>;
-
-#[derive(Clone, Default)]
+#[derive(Clone)]
 pub struct AppState {
-    pub tasks: TaskStore,
+    pub db: SqlitePool,
 }

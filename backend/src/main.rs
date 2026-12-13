@@ -6,6 +6,7 @@ mod state;
 
 use axum::{routing::get, Json, Router};
 use serde_json::{json, Value};
+use sqlx::sqlite::SqlitePoolOptions;
 use tokio::net::TcpListener;
 use tower_http::cors::{Any, CorsLayer};
 
@@ -17,7 +18,21 @@ async fn health_check() -> Json<Value> {
 
 #[tokio::main]
 async fn main() {
-    let state = AppState::default();
+    let database_url = std::env::var("DATABASE_URL")
+        .unwrap_or_else(|_| "sqlite:tasks.db?mode=rwc".to_string());
+
+    let db = SqlitePoolOptions::new()
+        .max_connections(5)
+        .connect(&database_url)
+        .await
+        .expect("Failed to connect to SQLite database");
+
+    sqlx::migrate!("./migrations")
+        .run(&db)
+        .await
+        .expect("Failed to run database migrations");
+
+    let state = AppState { db };
 
     let cors = CorsLayer::new()
         .allow_origin(Any)
@@ -35,6 +50,7 @@ async fn main() {
         .await
         .expect("Failed to bind TCP listener");
 
+    println!("SQLite connected & migrations applied");
     println!("Server running on http://{addr}");
     axum::serve(listener, app)
         .await
