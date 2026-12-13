@@ -1,0 +1,142 @@
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.badge {
+  background: rgba(255, 106, 0, 0.15);
+  color: #ff6a00;
+  border: 1px solid rgba(255, 106, 0, 0.4);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #161618;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid #27272a;
+  margin-bottom: 1.5rem;
+}
+
+.task-form input {
+  background: #0d0d0d;
+  border: 1px solid #27272a;
+  color: #f4f4f5;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.task-form input:focus {
+  outline: none;
+  border-color: #ff6a00;
+}
+
+.task-form button {
+  background: #ff6a00;
+  color: #0d0d0d;
+  font-weight: 700;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.task-form button:hover {
+  background: #ff8126;
+}
+
+.error {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.muted {
+  color: #a1a1aa;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #161618;
+  border: 1px solid #27272a;
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+.task-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  cursor: pointer;
+  flex: 1;
+}
+
+.task-info input[type="checkbox"] {
+  accent-color: #ff6a00;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
+  cursor: pointer;
+}
+
+.task-info p {
+  color: #a1a1aa;
+  font-size: 0.875rem;
+  margin-top: 0.2rem;
+}
+
+.task-item.done .task-info strong {
+  text-decoration: line-through;
+  color: #71717a;
+}
+
+.delete-btn {
+  background: transparent;
+  color: #f87171;
+  border: 1px solid #3f3f46;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.delete-btn:hover {
+  background: rgba(248, 113, 113, 0.15);
+  border-color: #f87171;
+}
